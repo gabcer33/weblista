@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de mi catálogo</title>
+<style>
+:root{--fondo:#f7f3ec;--papel:#fffdf9;--tinta:#2c2620;--suave:#8a7f70;--linea:#e6ddcf;--madera:#a4713f;--verde:#22b358;--rojo:#b3372f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--tinta);padding:18px 16px 40px;max-width:640px;margin:0 auto}
+h1{font-size:22px;margin-bottom:2px}
+h2{font-size:17px;margin:20px 0 8px}
+p.ayuda{color:var(--suave);font-size:13.5px;line-height:1.45;margin-bottom:10px}
+.tarjeta{background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--linea);border-radius:10px;font-size:15px;background:#fff;font-family:inherit}
+textarea{resize:vertical;min-height:64px}
+button{border:none;border-radius:999px;padding:12px 20px;font-size:14.5px;font-weight:700;cursor:pointer}
+.btn{background:var(--tinta);color:#fff}
+.btn-verde{background:var(--verde);color:#fff;width:100%}
+.btn-suave{background:#fff;border:1px solid var(--linea);color:var(--tinta)}
+.btn-rojo{background:#fff;border:1px solid var(--rojo);color:var(--rojo)}
+.prod{display:flex;gap:11px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linea)}
+.prod:last-child{border-bottom:none}
+.prod img{width:52px;height:52px;object-fit:cover;border-radius:10px;background:#efe9dd}
+.prod .nm{font-weight:600;font-size:14.5px}
+.prod .pr{color:var(--madera);font-weight:700;font-size:14px}
+.prod .ops{margin-left:auto;display:flex;gap:6px}
+.prod .ops button{padding:7px 12px;font-size:12.5px}
+.oculto{opacity:.45}
+#vista-login{margin-top:40px}
+.msg{font-size:13.5px;padding:10px 12px;border-radius:10px;margin:10px 0;display:none}
+.msg.ok{background:#e7f7ec;color:#14532d;display:block}
+.msg.err{background:#fdecec;color:#7f1d1d;display:block}
+.fila-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+a.ver{display:inline-block;margin-top:6px;color:var(--madera);font-weight:700;font-size:14.5px}
+.fotos-prev{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.fotos-prev img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:600}
+.check input{width:auto}
+</style>
+</head>
+<body>
+
+<div id="vista-login">
+  <h1>Panel de mi catálogo</h1>
+  <p class="ayuda">Entra con tu correo y contraseña. Si es tu primera vez, crea tu cuenta con el botón de abajo.</p>
+  <div class="tarjeta">
+    <label>Correo</label><input id="li-correo" type="email" autocomplete="email">
+    <label>Contraseña</label><input id="li-pass" type="password" autocomplete="current-password">
+    <div class="msg" id="li-msg"></div>
+    <div class="fila-btns">
+      <button class="btn" id="btn-entrar">Entrar</button>
+      <button class="btn-suave" id="btn-crear">Crear mi cuenta</button>
+    </div>
+  </div>
+</div>
+
+<div id="vista-panel" style="display:none">
+  <h1 id="titulo-panel">Mi catálogo</h1>
+  <p class="ayuda">Sesión: <span id="mi-correo"></span> · <a href="#" id="salir">Salir</a></p>
+  <a class="ver" id="ver-catalogo" href="#" target="_blank" rel="noopener">Ver mi catálogo →</a>
+
+  <h2>Datos de mi negocio</h2>
+  <div class="tarjeta">
+    <label>Nombre del negocio</label><input id="ng-nombre" type="text">
+    <label>WhatsApp (con código de país, ej. 52 y 10 dígitos)</label><input id="ng-wa" type="tel" placeholder="524777245340">
+    <label>Eslogan o descripción corta</label><input id="ng-eslogan" type="text">
+    <label>Liga de mi logo (opcional)</label><input id="ng-logo" type="url" placeholder="https://…">
+    <div class="msg" id="ng-msg"></div>
+    <div class="fila-btns"><button class="btn" id="ng-guardar">Guardar datos</button></div>
+  </div>
+
+  <h2 id="form-titulo">Agregar producto</h2>
+  <div class="tarjeta">
+    <input type="hidden" id="pf-id">
+    <label>Nombre del producto</label><input id="pf-nombre" type="text">
+    <label>Precio (solo números)</label><input id="pf-precio" type="number" min="0" step="1">
+    <label>Descripción</label><textarea id="pf-desc"></textarea>
+    <label>Categoría</label><input id="pf-cat" type="text" list="cats" placeholder="Ej. Camas">
+    <datalist id="cats"></datalist>
+    <label>Fotos (puedes elegir varias)</label><input id="pf-fotos" type="file" accept="image/*" multiple>
+    <label>…o pega la liga de una foto</label><input id="pf-foto-url" type="url" placeholder="https://…">
+    <div class="fotos-prev" id="pf-prev"></div>
+    <label class="check"><input type="checkbox" id="pf-activo" checked> Visible en el catálogo</label>
+    <div class="msg" id="pf-msg"></div>
+    <div class="fila-btns">
+      <button class="btn-verde" id="pf-guardar">Guardar producto</button>
+      <button class="btn-suave" id="pf-cancelar" style="display:none">Cancelar edición</button>
+    </div>
+  </div>
+
+  <h2>Mis productos</h2>
+  <div class="tarjeta">
+    <div id="lista"></div>
+    <div id="sin-productos" style="display:none">
+      <p class="ayuda">Todavía no tienes productos. Agrega el primero con el formulario de arriba, o carga los de ejemplo:</p>
+      <button class="btn-suave" id="btn-ejemplos">Cargar productos de ejemplo (KSG)</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDY_MxtQ-nfl4XX473VssFW6ckoxMmKnjM",
+  authDomain: "catalogos-weblista.firebaseapp.com",
+  projectId: "catalogos-weblista",
+  storageBucket: "catalogos-weblista.firebasestorage.app",
+  messagingSenderId: "63144470926",
+  appId: "1:63144470926:web:8ac40dc641292d02475cdf"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth(), db = firebase.firestore(), st = firebase.storage();
+const EJEMPLOS = [{"id": 1332, "name": "Cama Tipi Montessori", "price": 5990, "desc": "Imagina su carita cuando se duerma en su propia camita tipi, seguro y feliz, como en un cuento. Cama individual de pino macizo, a ras de suelo, con barandales para que suba y…", "cat": "Camas Montessori en León", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2026/12/portada-vertical-calida.webp", "https://ksgmuebles.com/wp-content/uploads/2026/12/Cama_Tipi_2_v6_1.png", "https://ksgmuebles.com/wp-content/uploads/2026/12/media-generation-ponle-al-ni-o-una-frazada-que-0-d4baa552-3266-4831-be97-84b387c67761.webp"]}, {"id": 1294, "name": "Torre de Aprendizaje Montessori Plegable", "price": 1450, "desc": "La torre de aprendizaje plegable que pone a tu peque a tu altura: su plataforma se ajusta conforme crece, se pliega plana para guardarla y llega con envío gratis a todo México.", "cat": "Torres de Aprendizaje", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-abierta-v2.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-cocina-mama-v2.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-fregadero-v2.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-bano-v2.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-librero-v2.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-juguetero-v2.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-plegada-v2.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-medidas-v2.jpg"]}, {"id": 1084, "name": "Litera infantil de madera con escalera librero", "price": 9900, "desc": "Litera infantil de madera en tamaño individual, hecha sobre pedido, con escalera librero y un rincón libre abajo para jugar, leer o descansar. Primero ves tu diseño en 3D y lo…", "cat": "Camas Montessori en León", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2026/11/Litera_1_cama.png", "https://ksgmuebles.com/wp-content/uploads/2026/11/litera.png", "https://ksgmuebles.com/wp-content/uploads/2026/11/1793742231687.jpg"]}, {"id": 1046, "name": "Cama Casa Montessori", "price": 7990, "desc": "Hay cuartos que se ven bonitos y cuartos que se sienten como un abrazo. La Cama Casa Montessori es una casita de madera donde tu hijo duerme, sueña, juega y crece, un rincón…", "cat": "Camas Montessori en León", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2026/11/CamaEstiloCasita.png", "https://ksgmuebles.com/wp-content/uploads/2026/11/CamaMontessoriFinal_v6.png"]}, {"id": 1011, "name": "Cama Montessori Evolutiva", "price": 6990, "desc": "Cama Montessori Evolutiva, individual o matrimonial al mismo precio, $6,990. Antes de fabricar te mostramos tu diseño en 3D para que lo apruebes. Hecha sobre pedido en León, en…", "cat": "Camas Montessori en León", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2026/11/cama-evolutiva-etapa-1-suelo-barandales.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/cama-evolutiva-etapa-2-patas-barandales.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/cama-evolutiva-etapa-3-patas-sin-barandales.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/cama-montessori-evolutiva-etapa-1-full.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/cama-montessori-evolutiva-etapa-2-full-1.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/cama-montessori-evolutiva-etapa-3-full-1.jpg"]}, {"id": 746, "name": "La Mesa Sensorial Montessori", "price": 2500, "desc": "en 3 a 4 semanas. Edad recomendada: hasta los 10 años. Medidas fijas de catálogo. ¿Quieres otro diseño? Lo diseñamos a tu medida, al gusto de tu familia.", "cat": "Juego y Movimiento", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-1.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-2.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-3.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-4.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-3-1.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-6.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-7.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-8.png", "https://ksgmuebles.com/wp-content/uploads/2023/08/Mesa_Sensorial_Montessori-5.png"]}, {"id": 528, "name": "Librero Montessori", "price": 1495, "desc": "El librero Montessori fomenta la independencia y la autonomía en los niños. En lugar de tener los libros almacenados en un estante alto o fuera de su alcance, el librero…", "cat": "Libreros y Organización", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2023/11/Librero_Montessori-4.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Librero_Montessori-7.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Librero_Montessori-6.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Librero_Montessori-5.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Librero_Montessori-3.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Librero_Montessori-2-2.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Librero_Montessori-1.png", "https://ksgmuebles.com/wp-content/uploads/2023/07/Diagrama-Librero.png"]}, {"id": 375, "name": "Torre de Aprendizaje Montessori", "price": 2495, "desc": "La Torre de Aprendizaje Montessori ha ganado creciente popularidad a nivel mundial como un valioso producto educativo. Inspiradas en la filosofía Montessori, estas torres…", "cat": "Torres de Aprendizaje", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2022/11/torre-de-aprendizaje-mdf-cuadrada.jpg", "https://ksgmuebles.com/wp-content/uploads/2023/11/Torre_de_Aprendizaje-2.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Torre_de_Aprendizaje-3.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Torre_de_Aprendizaje-4.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Torre_de_Aprendizaje-5.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Torre_de_Aprendizaje-6p.png", "https://ksgmuebles.com/wp-content/uploads/2024/05/Diagrama-Torre-2.jpg"]}, {"id": 150, "name": "Repisas Montessori (Set de 3 piezas)", "price": 1100, "desc": "en 3 a 4 semanas. Edad recomendada: sin límite de edad. Medidas fijas de catálogo. ¿Quieres otro diseño? Lo diseñamos a tu medida, al gusto de tu familia.", "cat": "Libreros y Organización", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2023/11/Repisas_Montessori-8.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Repisa_Montessori-7.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Repisa_Montessori-6.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Repisa_Montessori-5.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Repisa_Montessori-3.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Repisa_Montessori-2.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Repisa_Montessori-1.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Repisa_Montessori-4.png", "https://ksgmuebles.com/wp-content/uploads/2023/09/Diagrama-Repisa.png"]}, {"id": 143, "name": "Juguetero Montessori", "price": 1700, "desc": "", "cat": "Libreros y Organización", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2023/11/Juguetero_Montessori-1p.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Juguetero_Montessori-6.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Juguetero_Montessori-5.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Juguetero_Montessori-4.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Juguetero_Montessori-3.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Juguetero_Montessori-2.png"]}, {"id": 139, "name": "Silla Montessori", "price": 800, "desc": "La silla Montessori de madera es un elemento esencial en la metodología educativa desarrollada por María Montessori. Esta silla única está diseñada específicamente para…", "cat": "Juego y Movimiento", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2023/11/Silla_Montessori-1.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Silla_Montessori-3.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Silla_Montessori-2.png"]}, {"id": 121, "name": "Bandeja de Arena Montessori", "price": 750, "desc": "La Bandeja de Arena Montessori es una poderosa herramienta educativa dentro del enfoque Montessori, diseñada para estimular el aprendizaje táctil y sensorial en la lectura y…", "cat": "Juego y Movimiento", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2023/11/Bandeja_Montessori1.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Bandeja_Montessori1-4.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Bandeja_Montessori1-2.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Bandeja_Montessori1-3.png"]}, {"id": 85, "name": "Crayolero", "price": 355, "desc": "en 3 a 4 semanas. Edad recomendada: hasta los 6 años. Medidas fijas de catálogo. ¿Quieres otro diseño? Lo diseñamos a tu medida, al gusto de tu familia.", "cat": "Libreros y Organización", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2023/11/Crayolero_Montessori-1.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Crayolero_Montessori-3.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Crayolero_Montessori-4.png"]}];
+let uid = null, editando = null, fotosActuales = [];
+
+const $ = id => document.getElementById(id);
+function msg(id, texto, ok){ const e=$(id); e.textContent=texto; e.className='msg '+(ok?'ok':'err'); }
+function fmt(n){ return '$' + Number(n||0).toLocaleString('es-MX'); }
+
+$('btn-entrar').onclick = async () => {
+  try { await auth.signInWithEmailAndPassword($('li-correo').value.trim(), $('li-pass').value); }
+  catch(e){ msg('li-msg','No pude entrar: revisa tu correo y contraseña.', false); }
+};
+$('btn-crear').onclick = async () => {
+  try {
+    const c = await auth.createUserWithEmailAndPassword($('li-correo').value.trim(), $('li-pass').value);
+    await db.collection('negocios').doc(c.user.uid).set({ nombre:'Mi negocio', whatsapp:'', eslogan:'', logo:'', creado: Date.now() });
+  } catch(e){ msg('li-msg','No pude crear la cuenta: ' + (e.code==='auth/weak-password' ? 'la contraseña debe tener al menos 6 caracteres.' : 'revisa tu correo e inténtalo de nuevo.'), false); }
+};
+$('salir').onclick = e => { e.preventDefault(); auth.signOut(); };
+
+auth.onAuthStateChanged(async user => {
+  if(!user){ $('vista-login').style.display='block'; $('vista-panel').style.display='none'; return; }
+  uid = user.uid;
+  $('vista-login').style.display='none'; $('vista-panel').style.display='block';
+  $('mi-correo').textContent = user.email;
+  $('ver-catalogo').href = 'catalogo-app.html?n=' + uid;
+  const doc = await db.collection('negocios').doc(uid).get();
+  if(doc.exists){ const d=doc.data(); $('titulo-panel').textContent = d.nombre || 'Mi catálogo';
+    $('ng-nombre').value=d.nombre||''; $('ng-wa').value=d.whatsapp||''; $('ng-eslogan').value=d.eslogan||''; $('ng-logo').value=d.logo||''; }
+  escucharProductos();
+});
+
+$('ng-guardar').onclick = async () => {
+  const d = { nombre:$('ng-nombre').value.trim(), whatsapp:$('ng-wa').value.replace(/\D/g,''), eslogan:$('ng-eslogan').value.trim(), logo:$('ng-logo').value.trim() };
+  await db.collection('negocios').doc(uid).set(d, { merge:true });
+  $('titulo-panel').textContent = d.nombre || 'Mi catálogo';
+  msg('ng-msg','Datos guardados.', true);
+};
+
+function escucharProductos(){
+  db.collection('negocios').doc(uid).collection('productos').orderBy('creado','asc')
+  .onSnapshot(snap => {
+    const lista = $('lista'); lista.innerHTML='';
+    const cats = new Set();
+    $('sin-productos').style.display = snap.empty ? 'block' : 'none';
+    snap.forEach(docu => {
+      const p = docu.data(); cats.add(p.cat||'Otros');
+      const div = document.createElement('div'); div.className='prod'+(p.activo===false?' oculto':'');
+      div.innerHTML = '<img src="'+((p.imgs&&p.imgs[0])||'')+'" alt="">'
+        + '<div><div class="nm">'+p.name+'</div><div class="pr">'+fmt(p.price)+' · '+(p.cat||'')+'</div></div>'
+        + '<div class="ops"><button class="btn-suave">Editar</button><button class="btn-rojo">Borrar</button></div>';
+      const [bEd, bBo] = div.querySelectorAll('button');
+      bEd.onclick = () => editar(docu.id, p);
+      bBo.onclick = async () => { if(confirm('¿Borrar "'+p.name+'"?')) await db.collection('negocios').doc(uid).collection('productos').doc(docu.id).delete(); };
+      lista.appendChild(div);
+    });
+    $('cats').innerHTML = [...cats].map(c=>'<option value="'+c+'">').join('');
+  });
+}
+
+function mostrarPrev(){
+  $('pf-prev').innerHTML = fotosActuales.map(u=>'<img src="'+u+'">').join('');
+}
+function editar(id, p){
+  editando = id; fotosActuales = (p.imgs||[]).slice();
+  $('pf-id').value=id; $('pf-nombre').value=p.name||''; $('pf-precio').value=p.price||'';
+  $('pf-desc').value=p.desc||''; $('pf-cat').value=p.cat||''; $('pf-activo').checked = p.activo!==false;
+  $('pf-foto-url').value=''; $('form-titulo').textContent='Editar producto';
+  $('pf-cancelar').style.display='inline-block'; mostrarPrev();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+$('pf-cancelar').onclick = limpiarForm;
+function limpiarForm(){
+  editando=null; fotosActuales=[];
+  ['pf-id','pf-nombre','pf-precio','pf-desc','pf-cat','pf-foto-url','pf-fotos'].forEach(i=>$(i).value='');
+  $('pf-activo').checked=true; $('form-titulo').textContent='Agregar producto';
+  $('pf-cancelar').style.display='none'; mostrarPrev();
+}
+
+function comprimir(file){
+  return new Promise(res => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 1200; let w=img.width, h=img.height;
+      if(w>max||h>max){ const k=max/Math.max(w,h); w=Math.round(w*k); h=Math.round(h*k); }
+      const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+      cv.getContext('2d').drawImage(img,0,0,w,h);
+      cv.toBlob(b=>{ URL.revokeObjectURL(url); res(b); }, 'image/jpeg', 0.82);
+    };
+    img.src = url;
+  });
+}
+
+$('pf-guardar').onclick = async () => {
+  const nombre = $('pf-nombre').value.trim(), precio = Number($('pf-precio').value);
+  if(!nombre || !(precio>=0)){ msg('pf-msg','Ponle nombre y precio al producto.', false); return; }
+  msg('pf-msg','Guardando…', true);
+  try {
+    let imgs = fotosActuales.slice();
+    const files = $('pf-fotos').files;
+    for(const f of files){
+      const blob = await comprimir(f);
+      const ref = st.ref('negocios/'+uid+'/'+Date.now()+'-'+Math.round(Math.random()*1e6)+'.jpg');
+      await ref.put(blob);
+      imgs.push(await ref.getDownloadURL());
+    }
+    const urlExtra = $('pf-foto-url').value.trim(); if(urlExtra) imgs.push(urlExtra);
+    imgs = imgs.slice(0,6);
+    const datos = { name:nombre, price:precio, desc:$('pf-desc').value.trim(), cat:$('pf-cat').value.trim()||'Otros', imgs, activo:$('pf-activo').checked };
+    const col = db.collection('negocios').doc(uid).collection('productos');
+    if(editando) await col.doc(editando).update(datos);
+    else await col.add({ ...datos, creado: Date.now() });
+    msg('pf-msg','Producto guardado. Ya se ve en tu catálogo.', true);
+    limpiarForm();
+  } catch(e){ msg('pf-msg','Algo falló al guardar. Revisa tu conexión e inténtalo de nuevo.', false); }
+};
+
+$('btn-ejemplos').onclick = async () => {
+  const col = db.collection('negocios').doc(uid).collection('productos');
+  for(const p of EJEMPLOS){ await col.add({ name:p.name, price:p.price, desc:p.desc, cat:p.cat, imgs:p.imgs, activo:true, creado: Date.now() }); }
+  await db.collection('negocios').doc(uid).set({ nombre:'KSG Experiencias en Madera', whatsapp:'524777245340', eslogan:'Muebles Montessori sobre pedido · León, Guanajuato', logo:'https://ksgmuebles.com/wp-content/uploads/2026/11/Logo_a_color_sin_fondo.png' }, { merge:true });
+  location.reload();
+};
+</script>
+</body>
+</html>
