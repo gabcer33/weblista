@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KSG Experiencias en Madera — Catálogo en línea</title>
 <style>
-:root{--verde:#14532d;--verde2:#166534;--crema:#faf7f0;--tinta:#1d1d2b;--suave:#6b7280;--borde:#e7e2d9;--ambar:#d97706}
+:root{--verde:#20b040;--verde2:#189636;--azul:#3050a0;--rojo:#e02040;--amarillo:#f0c020;--crema:#faf7f0;--tinta:#232030;--suave:#6b7280;--borde:#e7e2d9}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--crema);color:var(--tinta);padding-bottom:96px}
-header{background:#fff;color:var(--tinta);padding:18px 18px 14px;text-align:center;border-bottom:1px solid var(--borde)}
+header{background:#fff;color:var(--tinta);padding:18px 18px 14px;text-align:center;border-bottom:4px solid transparent;border-image:linear-gradient(90deg,var(--rojo) 0 25%,var(--amarillo) 25% 50%,var(--azul) 50% 75%,var(--verde) 75% 100%) 1}
 header img.logo{display:block;margin:0 auto 6px;height:104px;width:auto}
-header h1{font-size:24px;margin:2px 0 2px;color:var(--verde)}
+header h1{font-size:24px;margin:2px 0 2px;color:var(--azul)}
 header p{font-size:14px;color:var(--suave)}
 .buscador{position:sticky;top:0;z-index:20;background:var(--crema);padding:12px 14px 6px}
 .buscador input{width:100%;padding:13px 16px;border:1.5px solid var(--borde);border-radius:999px;font-size:16px;background:#fff;outline:none}
@@ -18,7 +18,7 @@ header p{font-size:14px;color:var(--suave)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 12px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1.5px solid var(--borde);background:#fff;font-size:14px;cursor:pointer}
-.chip.activo{background:var(--verde);color:#fff;border-color:var(--verde)}
+.chip.activo{background:var(--azul);color:#fff;border-color:var(--azul)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:2px 14px}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 .card{background:#fff;border:1px solid var(--borde);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
@@ -32,7 +32,7 @@ header p{font-size:14px;color:var(--suave)}
 .info{padding:11px 12px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
 .info h3{font-size:15px;line-height:1.25}
 .info .desc{font-size:12.5px;color:var(--suave);line-height:1.35;flex:1}
-.precio{font-size:19px;font-weight:800;color:var(--verde)}
+.precio{font-size:19px;font-weight:800;color:var(--azul)}
 .precio small{font-size:11px;color:var(--suave);font-weight:600}
 .fila{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
 .qty{display:flex;align-items:center;gap:9px}
@@ -41,7 +41,7 @@ header p{font-size:14px;color:var(--suave)}
 .agregar{background:var(--verde);color:#fff;border:none;padding:9px 13px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer}
 .agregar:active{background:var(--verde2)}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px;background:linear-gradient(180deg,rgba(250,247,240,0),var(--crema) 30%)}
-.barra button{width:100%;background:var(--ambar);color:#fff;border:none;border-radius:999px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(217,119,6,.35)}
+.barra button{width:100%;background:var(--rojo);color:#fff;border:none;border-radius:999px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(224,32,64,.35)}
 .hoja{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:none}
 .hoja.abierta{display:block}
 .panel{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;max-height:82vh;overflow:auto;padding:18px}
