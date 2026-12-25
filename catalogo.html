@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KSG Experiencias en Madera — Catálogo en línea</title>
+<style>
+:root{--verde:#14532d;--verde2:#166534;--crema:#faf7f0;--tinta:#1d1d2b;--suave:#6b7280;--borde:#e7e2d9;--ambar:#d97706}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--crema);color:var(--tinta);padding-bottom:96px}
+header{background:linear-gradient(135deg,#14532d,#166534);color:#fff;padding:22px 18px 18px;text-align:center}
+header .logo{font-size:13px;letter-spacing:3px;opacity:.85;text-transform:uppercase}
+header h1{font-size:26px;margin:4px 0 2px}
+header p{font-size:14px;opacity:.92}
+.buscador{position:sticky;top:0;z-index:20;background:var(--crema);padding:12px 14px 6px}
+.buscador input{width:100%;padding:13px 16px;border:1.5px solid var(--borde);border-radius:999px;font-size:16px;background:#fff;outline:none}
+.buscador input:focus{border-color:var(--verde2)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1.5px solid var(--borde);background:#fff;font-size:14px;cursor:pointer}
+.chip.activo{background:var(--verde);color:#fff;border-color:var(--verde)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:2px 14px}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--borde);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.gal{position:relative;aspect-ratio:1/1;background:#f1ede3}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .flecha{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:none;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;color:var(--verde)}
+.gal .izq{left:6px}.gal .der{right:6px}
+.gal .dots{position:absolute;bottom:7px;left:0;right:0;text-align:center}
+.gal .dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);margin:0 2.5px}
+.gal .dots i.on{background:#fff}
+.info{padding:11px 12px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
+.info h3{font-size:15px;line-height:1.25}
+.info .desc{font-size:12.5px;color:var(--suave);line-height:1.35;flex:1}
+.precio{font-size:19px;font-weight:800;color:var(--verde)}
+.precio small{font-size:11px;color:var(--suave);font-weight:600}
+.fila{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--verde);background:#fff;color:var(--verde);font-size:17px;font-weight:700;cursor:pointer;line-height:1}
+.qty b{min-width:16px;text-align:center}
+.agregar{background:var(--verde);color:#fff;border:none;padding:9px 13px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer}
+.agregar:active{background:var(--verde2)}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px;background:linear-gradient(180deg,rgba(250,247,240,0),var(--crema) 30%)}
+.barra button{width:100%;background:var(--ambar);color:#fff;border:none;border-radius:999px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(217,119,6,.35)}
+.hoja{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:none}
+.hoja.abierta{display:block}
+.panel{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;max-height:82vh;overflow:auto;padding:18px}
+.panel h2{font-size:19px;margin-bottom:10px}
+.item{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--borde);font-size:14px}
+.item .x{color:#b91c1c;cursor:pointer;font-weight:700}
+.total{display:flex;justify-content:space-between;font-size:17px;font-weight:800;padding:13px 0}
+.wa{display:block;text-align:center;background:#25d366;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:999px;font-size:16px}
+.cerrar{display:block;margin:10px auto 2px;background:none;border:none;color:var(--suave);font-size:14px;cursor:pointer}
+footer{text-align:center;color:var(--suave);font-size:12.5px;padding:22px 30px 6px;line-height:1.5}
+.vacio{text-align:center;color:var(--suave);padding:34px 20px;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">KSG · Experiencias en Madera</div>
+  <h1>Catálogo en línea</h1>
+  <p>Ve todo, elige y pide directo por WhatsApp</p>
+</header>
+<div class="buscador"><input id="q" type="search" placeholder="Buscar en el catálogo…"></div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<div class="vacio" id="vacio" style="display:none">No encontré productos con esa búsqueda.</div>
+<footer>Hecho a mano en León, Guanajuato, sobre pedido.<br>Precios en pesos mexicanos.</footer>
+<div class="barra"><button id="verPedido">Ver mi pedido · 0 productos · $0</button></div>
+<div class="hoja" id="hoja"><div class="panel">
+  <h2>Tu pedido</h2>
+  <div id="items"></div>
+  <div class="total"><span>Total</span><span id="total">$0</span></div>
+  <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+  <button class="cerrar" id="cerrar">Seguir viendo</button>
+</div></div>
+<script>
+const PRODUCTOS = [{"id": 1332, "name": "Cama Tipi Montessori", "price": 5990, "desc": "Imagina su carita cuando se duerma en su propia camita tipi, seguro y feliz, como en un cuento. Cama individual de pino macizo, a ras de suelo, con barandales para que suba y…", "cat": "Camas Montessori en León", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2026/12/portada-vertical-calida.webp", "https://ksgmuebles.com/wp-content/uploads/2026/12/Cama_Tipi_2_v6_1.png", "https://ksgmuebles.com/wp-content/uploads/2026/12/media-generation-ponle-al-ni-o-una-frazada-que-0-d4baa552-3266-4831-be97-84b387c67761.webp"]}, {"id": 1294, "name": "Torre de Aprendizaje Montessori Plegable", "price": 1450, "desc": "La torre de aprendizaje plegable que pone a tu peque a tu altura: su plataforma se ajusta conforme crece, se pliega plana para guardarla y llega con envío gratis a todo México.", "cat": "Torres de Aprendizaje", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-abierta-v2.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-cocina-mama-v2.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-fregadero-v2.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-bano-v2.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-librero-v2.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-juguetero-v2.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-plegada-v2.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/torre-de-aprendizaje-plegable-medidas-v2.jpg"]}, {"id": 1084, "name": "Litera infantil de madera con escalera librero", "price": 9900, "desc": "Litera infantil de madera en tamaño individual, hecha sobre pedido, con escalera librero y un rincón libre abajo para jugar, leer o descansar. Primero ves tu diseño en 3D y lo…", "cat": "Camas Montessori en León", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2026/11/Litera_1_cama.png", "https://ksgmuebles.com/wp-content/uploads/2026/11/litera.png", "https://ksgmuebles.com/wp-content/uploads/2026/11/1793742231687.jpg"]}, {"id": 1046, "name": "Cama Casa Montessori", "price": 7990, "desc": "Hay cuartos que se ven bonitos y cuartos que se sienten como un abrazo. La Cama Casa Montessori es una casita de madera donde tu hijo duerme, sueña, juega y crece, un rincón…", "cat": "Camas Montessori en León", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2026/11/CamaEstiloCasita.png", "https://ksgmuebles.com/wp-content/uploads/2026/11/CamaMontessoriFinal_v6.png"]}, {"id": 1011, "name": "Cama Montessori Evolutiva", "price": 6990, "desc": "Cama Montessori Evolutiva, individual o matrimonial al mismo precio, $6,990. Antes de fabricar te mostramos tu diseño en 3D para que lo apruebes. Hecha sobre pedido en León, en…", "cat": "Camas Montessori en León", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2026/11/cama-evolutiva-etapa-1-suelo-barandales.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/cama-evolutiva-etapa-2-patas-barandales.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/cama-evolutiva-etapa-3-patas-sin-barandales.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/cama-montessori-evolutiva-etapa-1-full.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/cama-montessori-evolutiva-etapa-2-full-1.jpg", "https://ksgmuebles.com/wp-content/uploads/2026/11/cama-montessori-evolutiva-etapa-3-full-1.jpg"]}, {"id": 746, "name": "La Mesa Sensorial Montessori", "price": 2500, "desc": "en 3 a 4 semanas. Edad recomendada: hasta los 10 años. Medidas fijas de catálogo. ¿Quieres otro diseño? Lo diseñamos a tu medida, al gusto de tu familia.", "cat": "Juego y Movimiento", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-1.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-2.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-3.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-4.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-3-1.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-6.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-7.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Mesa_Sensorial_Montessori-8.png", "https://ksgmuebles.com/wp-content/uploads/2023/08/Mesa_Sensorial_Montessori-5.png"]}, {"id": 528, "name": "Librero Montessori", "price": 1495, "desc": "El librero Montessori fomenta la independencia y la autonomía en los niños. En lugar de tener los libros almacenados en un estante alto o fuera de su alcance, el librero…", "cat": "Libreros y Organización", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2023/11/Librero_Montessori-4.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Librero_Montessori-7.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Librero_Montessori-6.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Librero_Montessori-5.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Librero_Montessori-3.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Librero_Montessori-2-2.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Librero_Montessori-1.png", "https://ksgmuebles.com/wp-content/uploads/2023/07/Diagrama-Librero.png"]}, {"id": 375, "name": "Torre de Aprendizaje Montessori", "price": 2495, "desc": "La Torre de Aprendizaje Montessori ha ganado creciente popularidad a nivel mundial como un valioso producto educativo. Inspiradas en la filosofía Montessori, estas torres…", "cat": "Torres de Aprendizaje", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2022/11/torre-de-aprendizaje-mdf-cuadrada.jpg", "https://ksgmuebles.com/wp-content/uploads/2023/11/Torre_de_Aprendizaje-2.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Torre_de_Aprendizaje-3.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Torre_de_Aprendizaje-4.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Torre_de_Aprendizaje-5.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Torre_de_Aprendizaje-6p.png", "https://ksgmuebles.com/wp-content/uploads/2024/05/Diagrama-Torre-2.jpg"]}, {"id": 150, "name": "Repisas Montessori (Set de 3 piezas)", "price": 1100, "desc": "en 3 a 4 semanas. Edad recomendada: sin límite de edad. Medidas fijas de catálogo. ¿Quieres otro diseño? Lo diseñamos a tu medida, al gusto de tu familia.", "cat": "Libreros y Organización", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2023/11/Repisas_Montessori-8.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Repisa_Montessori-7.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Repisa_Montessori-6.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Repisa_Montessori-5.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Repisa_Montessori-3.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Repisa_Montessori-2.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Repisa_Montessori-1.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Repisa_Montessori-4.png", "https://ksgmuebles.com/wp-content/uploads/2023/09/Diagrama-Repisa.png"]}, {"id": 143, "name": "Juguetero Montessori", "price": 1700, "desc": "", "cat": "Libreros y Organización", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2023/11/Juguetero_Montessori-1p.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Juguetero_Montessori-6.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Juguetero_Montessori-5.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Juguetero_Montessori-4.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Juguetero_Montessori-3.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Juguetero_Montessori-2.png"]}, {"id": 139, "name": "Silla Montessori", "price": 800, "desc": "La silla Montessori de madera es un elemento esencial en la metodología educativa desarrollada por María Montessori. Esta silla única está diseñada específicamente para…", "cat": "Juego y Movimiento", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2023/11/Silla_Montessori-1.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Silla_Montessori-3.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Silla_Montessori-2.png"]}, {"id": 121, "name": "Bandeja de Arena Montessori", "price": 750, "desc": "La Bandeja de Arena Montessori es una poderosa herramienta educativa dentro del enfoque Montessori, diseñada para estimular el aprendizaje táctil y sensorial en la lectura y…", "cat": "Juego y Movimiento", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2023/11/Bandeja_Montessori1.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Bandeja_Montessori1-4.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Bandeja_Montessori1-2.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Bandeja_Montessori1-3.png"]}, {"id": 85, "name": "Crayolero", "price": 355, "desc": "en 3 a 4 semanas. Edad recomendada: hasta los 6 años. Medidas fijas de catálogo. ¿Quieres otro diseño? Lo diseñamos a tu medida, al gusto de tu familia.", "cat": "Libreros y Organización", "imgs": ["https://ksgmuebles.com/wp-content/uploads/2023/11/Crayolero_Montessori-1.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Crayolero_Montessori-3.png", "https://ksgmuebles.com/wp-content/uploads/2023/11/Crayolero_Montessori-4.png"]}];
+const WA = '524777245340';
+const fmt = n => '$' + n.toLocaleString('es-MX');
+const cats = ['Todos', ...new Set(PRODUCTOS.map(p=>p.cat))];
+let catActiva = 'Todos', texto = '';
+const carrito = new Map();
+const galIdx = new Map();
+const chipsEl = document.getElementById('chips');
+cats.forEach(c=>{
+  const b=document.createElement('button'); b.className='chip'+(c==='Todos'?' activo':''); b.textContent=c;
+  b.onclick=()=>{catActiva=c; document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('activo',x.textContent===c)); pintar();};
+  chipsEl.appendChild(b);
+});
+document.getElementById('q').addEventListener('input', e=>{texto=e.target.value.toLowerCase(); pintar();});
+function pintar(){
+  const grid=document.getElementById('grid'); grid.innerHTML='';
+  const lista=PRODUCTOS.filter(p=>(catActiva==='Todos'||p.cat===catActiva)&&((p.name+' '+p.desc).toLowerCase().includes(texto)));
+  document.getElementById('vacio').style.display=lista.length?'none':'block';
+  lista.forEach(p=>{
+    const i = galIdx.get(p.id)||0;
+    const card=document.createElement('div'); card.className='card';
+    const dots = p.imgs.length>1 ? '<div class="dots">'+p.imgs.map((_,k)=>'<i class="'+(k===i?'on':'')+'"></i>').join('')+'</div>' : '';
+    const flechas = p.imgs.length>1 ? '<button class="flecha izq">‹</button><button class="flecha der">›</button>' : '';
+    card.innerHTML = '<div class="gal"><img src="'+p.imgs[i]+'" alt="'+p.name+'" loading="lazy">'+flechas+dots+'</div>'
+      + '<div class="info"><h3>'+p.name+'</h3><div class="desc">'+p.desc+'</div>'
+      + '<div class="precio">'+fmt(p.price)+' <small>MXN</small></div>'
+      + '<div class="fila"><div class="qty"><button class="menos">−</button><b>'+(carrito.get(p.id)||0)+'</b><button class="mas">+</button></div>'
+      + '<button class="agregar">Agregar</button></div></div>';
+    const mover = d => { galIdx.set(p.id, (i + d + p.imgs.length) % p.imgs.length); pintar(); };
+    const bi=card.querySelector('.izq'), bd=card.querySelector('.der');
+    if(bi) bi.onclick=()=>mover(-1); if(bd) bd.onclick=()=>mover(1);
+    card.querySelector('.mas').onclick=()=>{carrito.set(p.id,(carrito.get(p.id)||0)+1); pintar(); barra();};
+    card.querySelector('.menos').onclick=()=>{const n=(carrito.get(p.id)||0)-1; n<=0?carrito.delete(p.id):carrito.set(p.id,n); pintar(); barra();};
+    card.querySelector('.agregar').onclick=()=>{if(!carrito.get(p.id)) carrito.set(p.id,1); pintar(); barra(); abrir();};
+    grid.appendChild(card);
+  });
+}
+function totales(){ let n=0,t=0; carrito.forEach((q,id)=>{const p=PRODUCTOS.find(x=>x.id===id); n+=q; t+=q*p.price;}); return [n,t]; }
+function barra(){ const [n,t]=totales(); document.getElementById('verPedido').textContent='Ver mi pedido · '+n+' producto'+(n===1?'':'s')+' · '+fmt(t); }
+function abrir(){
+  const items=document.getElementById('items'); items.innerHTML='';
+  carrito.forEach((q,id)=>{ const p=PRODUCTOS.find(x=>x.id===id);
+    const d=document.createElement('div'); d.className='item';
+    d.innerHTML='<span>'+q+' × '+p.name+'</span><span>'+fmt(q*p.price)+' <span class="x">✕</span></span>';
+    d.querySelector('.x').onclick=()=>{carrito.delete(id); pintar(); barra(); abrir();};
+    items.appendChild(d);
+  });
+  const [,t]=totales(); document.getElementById('total').textContent=fmt(t);
+  let msg='Hola, quiero pedir de tu catálogo en línea:\n';
+  carrito.forEach((q,id)=>{ const p=PRODUCTOS.find(x=>x.id===id); msg+='\n• '+q+' × '+p.name+' — '+fmt(q*p.price); });
+  msg+='\n\nTotal: '+fmt(t);
+  document.getElementById('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  document.getElementById('hoja').classList.add('abierta');
+}
+document.getElementById('verPedido').onclick=abrir;
+document.getElementById('cerrar').onclick=()=>document.getElementById('hoja').classList.remove('abierta');
+document.getElementById('hoja').addEventListener('click',e=>{if(e.target.id==='hoja') e.target.classList.remove('abierta');});
+pintar(); barra();
+</script>
+</body>
+</html>
