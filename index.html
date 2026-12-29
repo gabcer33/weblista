@@ -256,7 +256,23 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-39NZRNTWF7');
-  </script></head>
+  </script>
+  <style>
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { font-weight: 700; color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--indigo); }
+    @media (max-width: 760px) { .nav-links { display: none; } }
+    .confianza { padding: 26px 0 6px; }
+    .confianza h2 { text-align: center; font-size: 1.7rem; }
+    .confianza .sub { text-align: center; color: var(--muted); margin-top: 8px; }
+    .conf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+    @media (max-width: 760px) { .conf-grid { grid-template-columns: 1fr; } }
+    .conf-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; text-decoration: none; display: block; }
+    .conf-card h3 { font-size: 1.12rem; margin: 0 0 8px; }
+    .conf-card p { color: var(--muted); margin: 0; }
+    .conf-card .go { color: var(--indigo); font-weight: 800; display: inline-block; margin-top: 10px; }
+  </style>
+</head>
   <body>
 
     <!-- ===== Header ===== -->
@@ -279,6 +295,11 @@
           </svg>
           <span class="brand-name">Web<em>Lista</em></span>
         </a>
+        <nav class="nav-links">
+          <a href="nosotros.html">Quiénes somos</a>
+          <a href="proceso.html">Cómo hacer tu pedido</a>
+          <a href="politicas.html">Políticas</a>
+        </nav>
         <a class="btn btn-wa btn-sm" href="https://wa.me/5214777245340?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20hacer%20la%20p%C3%A1gina%20web%20de%20mi%20negocio" target="_blank" rel="noopener">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.58 1.81-1.13.35-.54.35-1.01.25-1.11-.11-.09-.23-.15-.48-.27z"/></svg>
           Escríbeme
@@ -496,6 +517,31 @@
       </div>
     </section>
 
+    <!-- ===== Compra con confianza ===== -->
+    <section class="confianza">
+      <div class="wrap">
+        <h2>Compra con confianza</h2>
+        <p class="sub">Antes de decidir, conoce quién te va a atender y cómo es todo el proceso, sin letras chicas.</p>
+        <div class="conf-grid">
+          <a class="conf-card" href="nosotros.html">
+            <h3>Quiénes somos</h3>
+            <p>Conoce a la persona real que diseña tu página: Gabriel Rodriguez, Ingeniero en Sistemas, en León, Guanajuato.</p>
+            <span class="go">Conócenos →</span>
+          </a>
+          <a class="conf-card" href="proceso.html">
+            <h3>Cómo hacer tu pedido</h3>
+            <p>El paso a paso por WhatsApp, en qué momento se paga, las formas de pago y qué recibes al final.</p>
+            <span class="go">Ver el proceso →</span>
+          </a>
+          <a class="conf-card" href="politicas.html">
+            <h3>Políticas de compra y diseño</h3>
+            <p>Por qué comprar aquí es seguro: ves tu página terminada antes de pagar y sin anticipos.</p>
+            <span class="go">Leer las políticas →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Cierre ===== -->
     <div class="cierre">
       <div class="wrap">
@@ -521,7 +567,8 @@
           WebLista — Tu página web, lista para vender.
         </p>
         <p>Páginas web para emprendedores y negocios pequeños en México.</p>
-        <p style="margin-top:10px"><a href="politicas.html" style="color:var(--indigo);font-weight:700;text-decoration:none">Políticas de compra y diseño</a></p>
+        <p style="margin-top:14px;font-weight:800;color:var(--ink)">AYUDA</p>
+        <p style="margin-top:6px"><a href="nosotros.html" style="color:var(--indigo);font-weight:700;text-decoration:none">Quiénes somos</a> · <a href="proceso.html" style="color:var(--indigo);font-weight:700;text-decoration:none">Cómo hacer tu pedido</a> · <a href="politicas.html" style="color:var(--indigo);font-weight:700;text-decoration:none">Políticas de compra y diseño</a></p>
       </div>
     </footer>
 
