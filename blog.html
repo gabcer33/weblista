@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Blog — NegocioWeb</title>
+    <meta name="description" content="Consejos claros y sin tecnicismos para negocios pequeños: página web, catálogo en línea, WhatsApp y cómo aparecer en Google." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --navy: #f6f6fb;
+        --navy-2: #ececf7;
+        --card: #ffffff;
+        --card-2: #eef0fa;
+        --line: rgba(90, 90, 180, 0.18);
+        --ink: #1d1d2b;
+        --muted: #55556e;
+        --faint: #7c7c96;
+        --indigo: #6366f1;
+        --violet: #a855f7;
+        --grad: linear-gradient(120deg, #6366f1 0%, #8b5cf6 55%, #a855f7 100%);
+        --wa: #22c15e;
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--navy);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Sora", "Manrope", sans-serif; line-height: 1.2; margin: 0; }
+      p { margin: 0; }
+      a { color: inherit; }
+      .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+      header {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+      .brand-name { font-family: "Sora", sans-serif; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; }
+      .brand-name em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .navrow { display: flex; gap: 16px; flex-wrap: wrap; }
+      .navrow a { font-weight: 700; color: var(--indigo); text-decoration: none; font-size: 0.95rem; }
+      main { padding: 44px 0 20px; }
+      h1 { font-size: 2rem; letter-spacing: -0.02em; }
+      h1 .hl { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .intro { color: var(--muted); margin-top: 12px; font-size: 1.05rem; }
+      article.post {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 26px 24px; margin-top: 22px;
+      }
+      article.post .fecha { color: var(--faint); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+      article.post h2 { font-size: 1.35rem; margin: 8px 0 10px; }
+      article.post h2 a { text-decoration: none; }
+      article.post p { color: var(--muted); }
+      article.post a.leer { display: inline-block; margin-top: 14px; font-weight: 800; color: var(--indigo); text-decoration: none; }
+      .cta { text-align: center; margin: 30px 0 10px; }
+      .btn-wa {
+        display: inline-block; background: var(--wa); color: #04150a; font-weight: 800;
+        padding: 14px 28px; border-radius: 999px; text-decoration: none;
+        box-shadow: 0 8px 24px rgba(34, 193, 94, 0.28);
+      }
+      footer { padding: 28px 0 60px; text-align: center; color: var(--faint); font-size: 0.88rem; }
+      footer a { color: var(--indigo); font-weight: 700; text-decoration: none; }
+      footer .ayuda { font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+    </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-39NZRNTWF7"></script>
+  <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-39NZRNTWF7');
+  </script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap header-in">
+        <a class="brand" href="./">
+          <span class="brand-name">Negocio<em>Web</em></span>
+        </a>
+        <nav class="navrow">
+          <a href="nosotros.html">Quiénes somos</a>
+          <a href="proceso.html">Cómo hacer tu pedido</a>
+          <a href="politicas.html">Políticas</a>
+          <a href="./">Inicio</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="wrap">
+        <h1>Blog de <span class="hl">NegocioWeb</span></h1>
+        <p class="intro">Consejos claros, sin tecnicismos, para que tu negocio venda más por internet: página web, catálogo en línea, WhatsApp y Google.</p>
+
+        <article class="post">
+          <p class="fecha">29 de diciembre de 2026</p>
+          <h2><a href="articulo-pagina-web-vs-facebook.html">¿Por qué tu negocio necesita una página web si ya tienes Facebook?</a></h2>
+          <p>Facebook ayuda, pero no es tuyo: tu negocio depende de sus reglas y de que la gente vea tus publicaciones. Tu página web es tu propio local en internet, abierto las 24 horas.</p>
+          <a class="leer" href="articulo-pagina-web-vs-facebook.html">Leer artículo →</a>
+        </article>
+
+        <article class="post">
+          <p class="fecha">29 de diciembre de 2026</p>
+          <h2><a href="articulo-catalogo-en-linea-whatsapp.html">Catálogo en línea: vende por WhatsApp sin contestar lo mismo todo el día</a></h2>
+          <p>Si tus clientes te preguntan «¿precio?» a cada rato, un catálogo en línea les muestra todo con fotos y precios, y el pedido te llega listo a tu WhatsApp.</p>
+          <a class="leer" href="articulo-catalogo-en-linea-whatsapp.html">Leer artículo →</a>
+        </article>
+
+        <article class="post">
+          <p class="fecha">29 de diciembre de 2026</p>
+          <h2><a href="articulo-aparecer-en-google.html">Cómo aparecer en Google cuando buscan tu negocio</a></h2>
+          <p>Cada día, clientes listos para comprar buscan en Google lo que tú vendes. Esto es lo que necesitas para que te encuentren a ti y no a tu competencia.</p>
+          <a class="leer" href="articulo-aparecer-en-google.html">Leer artículo →</a>
+        </article>
+
+        <div class="cta">
+          <a class="btn-wa" href="https://wa.me/5214777245340?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20hacer%20la%20p%C3%A1gina%20web%20de%20mi%20negocio" target="_blank" rel="noopener">Quiero mi página web</a>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>NegocioWeb — Tu página web, lista para vender · León, Guanajuato</p>
+        <p class="ayuda" style="margin-top:14px">AYUDA</p>
+        <p><a href="./">Inicio</a> · <a href="nosotros.html">Quiénes somos</a> · <a href="proceso.html">Cómo hacer tu pedido</a> · <a href="politicas.html">Políticas de compra y diseño</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
