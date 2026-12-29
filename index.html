@@ -265,6 +265,20 @@
     .confianza { padding: 26px 0 6px; }
     .confianza h2 { text-align: center; font-size: 1.7rem; }
     .confianza .sub { text-align: center; color: var(--muted); margin-top: 8px; }
+    .cat-card {
+      background: var(--card-2);
+      border: 2px solid transparent; border-radius: 22px; padding: 34px 28px;
+      background-image: linear-gradient(var(--card-2), var(--card-2)), var(--grad);
+      background-origin: border-box; background-clip: padding-box, border-box;
+      box-shadow: 0 24px 50px rgba(109, 40, 217, 0.22);
+    }
+    .cat-card .pasos { margin: 26px 0 8px; }
+    .cat-incluye { list-style: none; margin: 18px 0 26px; padding: 0; display: grid; gap: 11px; }
+    .cat-incluye li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.98rem; color: var(--muted); }
+    .cat-incluye li strong { color: var(--ink); }
+    .cat-incluye .ck { flex: none; margin-top: 2px; color: #a78bfa; }
+    .cat-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    @media (min-width: 760px) { .cat-incluye { grid-template-columns: 1fr 1fr; } }
     .conf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
     @media (max-width: 760px) { .conf-grid { grid-template-columns: 1fr; } }
     .conf-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; text-decoration: none; display: block; }
@@ -467,6 +481,48 @@
           </article>
         </div>
         <p class="nota-precios">Todos los paquetes se pueden pagar de contado o hasta 3 meses sin intereses con tarjeta de crédito.</p>
+      </div>
+    </section>
+
+    <!-- ===== Catálogo en línea ===== -->
+    <section id="catalogo">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="pill"><span class="dot"></span> Nuevo servicio</span>
+          <h2>Catálogo en línea para vender por WhatsApp</h2>
+          <p>Todos tus productos con foto y precio en una sola liga. La compartes por WhatsApp, Facebook o con tu código QR, y tus clientes te piden directo, sin preguntarte precio por precio.</p>
+        </div>
+        <div class="cat-card">
+          <h3>¿Cómo funciona?</h3>
+          <div class="pasos">
+            <div class="paso">
+              <span class="num">1</span>
+              <h3>Me pasas tus fotos y precios</h3>
+              <p>Por WhatsApp, así de fácil. Pueden ser hasta 30 productos, con su foto, su precio y una descripción corta.</p>
+            </div>
+            <div class="paso">
+              <span class="num">2</span>
+              <h3>Te armo tu catálogo</h3>
+              <p>Lo dejo listo con tu liga propia y tu código QR, para compartirlo en tus redes, tu estado de WhatsApp o impreso en tu negocio.</p>
+            </div>
+            <div class="paso">
+              <span class="num">3</span>
+              <h3>Tus clientes te piden por WhatsApp</h3>
+              <p>Ven todo tu catálogo, eligen productos y cantidades, y su pedido te llega listo a tu WhatsApp. Tú solo lo preparas.</p>
+            </div>
+          </div>
+          <ul class="cat-incluye">
+            <li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Buscador y categorías</strong>, para que tu cliente encuentre rápido lo que busca</span></li>
+            <li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Se ve perfecto en el celular</strong>, que es donde tus clientes lo van a abrir</span></li>
+            <li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Pedido directo a tu WhatsApp</strong>, ya con productos y cantidades</span></li>
+            <li><svg class="ck" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Panel sencillo</strong> para que cambies tus productos y precios cuando quieras</span></li>
+          </ul>
+          <p style="color:var(--muted);margin-bottom:22px">Primero ves tu catálogo terminado y <strong style="color:var(--ink)">lo pagas solo si te gusta</strong>.</p>
+          <div class="cat-cta">
+            <a class="btn btn-grad" href="https://gabcer33.github.io/weblista/catalogo.html" target="_blank" rel="noopener">Ver un catálogo de ejemplo</a>
+            <a class="btn btn-wa" href="https://wa.me/5214777245340?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20cat%C3%A1logo%20en%20l%C3%ADnea%20para%20vender%20por%20WhatsApp" target="_blank" rel="noopener">Quiero mi catálogo</a>
+          </div>
+        </div>
       </div>
     </section>
 
